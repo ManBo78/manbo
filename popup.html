@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>洛谷题解助手</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    
+    h1 {
+      color: #333;
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 15px;
+      text-align: center;
+      border-bottom: 2px solid #4CAF50;
+      padding-bottom: 10px;
+    }
+    
+    .status {
+      background: #e8f5e9;
+      border: 1px solid #4CAF50;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    
+    .status.active {
+      background: #e8f5e9;
+      border-color: #4CAF50;
+    }
+    
+    .status.inactive {
+      background: #ffebee;
+      border-color: #f44336;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .button.primary {
+      background: #4CAF50;
+      color: white;
+    }
+    
+    .button.primary:hover {
+      background: #45a049;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .button.secondary {
+      background: #2196F3;
+      color: white;
+    }
+    
+    .button.secondary:hover {
+      background: #1976D2;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .stats {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    
+    .stats div {
+      margin: 5px 0;
+    }
+    
+    .footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+    
+    .loading {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+    }
+    
+    .error {
+      color: #f44336;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🦐 洛谷题解助手</h1>
+    
+    <div id="status" class="status">
+      正在检测页面状态...
+    </div>
+    
+    <button id="markBtn" class="button primary">
+      📝 标记可写题解的题目
+    </button>
+    
+    <button id="sortBtn" class="button secondary">
+      🔄 排序（可写题解在前）
+    </button>
+    
+    <div id="stats" class="stats" style="display: none;">
+      <div>📊 统计信息：</div>
+      <div id="writableCount">可写题解：0 题</div>
+      <div id="nonWritableCount">不可写：0 题</div>
+      <div id="totalCount">总计：0 题</div>
+    </div>
+    
+    <div class="footer">
+      版本 1.0.0<br>
+      仅适用于洛谷(luogu.com.cn)
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
